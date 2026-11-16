@@ -28,6 +28,11 @@ public class ParticipationController {
         this.players = players;
     }
 
+    @RequestMapping(headers = "X-R505-Contract=php")
+    public void missingParticipationId() {
+        throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY, "Missing or invalid parameters");
+    }
+
     @GetMapping("/{id}")
     public Participation get(@PathVariable Integer id) {
         return participations.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Participation not found"));

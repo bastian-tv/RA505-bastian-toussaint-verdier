@@ -21,6 +21,7 @@ public class Player {
     private Integer size;
     private Float weight;
     @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
+    @com.fasterxml.jackson.annotation.JsonAlias("statut")
     private Status status;
 
     public Player() {}
